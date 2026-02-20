@@ -1,0 +1,22 @@
+Since you are building a sophisticated system involving Edge AI, Skeletal Tracking, and Offline Synchronization, you need a prompt that covers the full architectural stack.
+Here is a comprehensive prompt you can use with an AI code assistant (like Cursor, Claude, or ChatGPT) to build the core of the application.
+The Master Build Prompt
+> Role: You are a Senior Full-Stack Engineer and AI Specialist.
+> Task: Build a high-performance mobile application for "Indian Sports Talent Identification." The app must allow athletes to perform standardized fitness tests (like Vertical Jump , Push-ups,sprint,Sit-ups ) using on-device computer vision.
+> Technical Stack:
+>  * Frontend: Flutter (for cross-platform performance).
+>  * AI/Vision: MediaPipe (Pose Landmarker) using TensorFlow Lite for on-device inference.
+>  * Local Database: firebase.
+>  * Backend: Node.js with Express and PostgreSQL (Prisma ORM).
+> Key Modules to Develop:
+>  * Pose Engine: Implement a real-time camera overlay using MediaPipe. Track 33 skeletal landmarks. Create logic to count "Squat" reps by monitoring the angle between the hip, knee, and ankle (\theta < 90^\circ for a valid rep).
+>  * Offline Handler: Create a local queue system. If the user is offline, save the test results (JSON) and a compressed thumbnail locally. Auto-sync to the central server using a background worker when internet is restored.
+>  * Cheat Detection: Implement a basic "Form Validator" that flags a session if the skeletal landmarks disappear for more than 2 seconds or if the movement velocity exceeds human limits.
+>  * Benchmarking: Build a function that compares the athlete’s local result against a hardcoded JSON map of national age/gender benchmarks and returns a percentile score.
+> Deliverable: Provide the Flutter project structure, the MediaPipe integration code for the camera, and the offline-to-online sync logic.
+> 
+Pro-Tips for using this prompt:
+ * Modularize: If the AI gives you too much code at once, break it down. Say: "First, let's just build the Flutter camera screen with the MediaPipe skeleton overlay."
+ * Coordinate Geometry: When asking it to build specific tests, be precise. For a Vertical Jump, tell the AI: "Calculate the peak Y-coordinate of the 'Mid-Hip' landmark relative to the starting floor position."
+ * Environment Variables: Make sure to ask the AI to set up a .env file for your backend URL so you don't hardcode links while moving from your local Dilsukhnagar network to a live server.
+Would you like me to generate the specific "Skeletal Logic" code for a particular exercise, like Push-ups or a 10-meter Shuttle Run?
